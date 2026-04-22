@@ -1,0 +1,208 @@
+/* =========================================
+   1. VARIABLE & DASAR
+   ========================================= */
+:root {
+    --primary: #2563eb;    /* Warna biru utama */
+    --dark: #0f172a;       /* Warna gelap modern */
+    --text: #334155;       /* Warna teks abu gelap */
+    --bg: #f8fafc;         /* Warna background terang */
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* =========================================
+   2. HEADER (BAGIAN ATAS)
+   ========================================= */
+header {
+    background: linear-gradient(135deg, var(--dark) 0%, #000000 100%);
+    color: var(--white);
+    padding: 80px 20px;
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%); /* Efek miring modern */
+}
+
+.profile-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 30px;
+    border: 4px solid rgba(255,255,255,0.1);
+    object-fit: cover;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.profile-photo:hover {
+    transform: rotate(5deg) scale(1.05);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    font-weight: 800;
+}
+
+/* =========================================
+   3. CONTAINER & SKILLS (YANG KAMU TANYA)
+   ========================================= */
+.container {
+    max-width: 1100px;
+    margin: -50px auto 50px; /* Membuat konten naik sedikit ke header */
+    padding: 0 20px;
+}
+
+/* INI KODE UNTUK GARIS BIRU AGAR TIDAK MELEBAR */
+#skills-progress {
+    max-width: 600px;    /* Ini yang membatasi panjang garisnya */
+    margin: 0 auto 50px; /* auto kiri-kanan bikin dia di tengah */
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-bar {
+    margin-bottom: 20px;
+}
+
+.skill-bar span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.progress {
+    background: #e2e8f0;
+    border-radius: 10px;
+    height: 10px;
+    width: 100%;
+}
+
+.fill {
+    background: var(--primary); /* Garis biru */
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-in-out;
+}
+
+/* =========================================
+   4. GRID PROYEK (KARTU-KARTU)
+   ========================================= */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.project-item {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.project-item:hover {
+    transform: translateY(-10px);
+}
+
+.image-slider {
+    height: 200px;
+    background: #f1f5f9;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.image-slider img {
+    flex: 0 0 100%;
+    width: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.tech-tag {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-right: 5px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   5. FOOTER
+   ========================================= */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+}
+/* Container Slider */
+.image-slider-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Tombol Panah Hitam */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.8); /* Warna hitam transparan */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+    opacity: 0; /* Awalnya sembunyi */
+    z-index: 10;
+}
+
+/* Muncul pas kotak proyek disentuh (hover) */
+.project-item:hover .slider-btn {
+    opacity: 1;
+}
+
+.slider-btn:hover {
+    background: #000; /* Hitam pekat pas diklik */
+}
+
+.prev { left: 0; border-radius: 0 5px 5px 0; }
+.next { right: 0; border-radius: 5px 0 0 5px; }
+
+/* Biar scroll fotonya halus */
+.image-slider {
+    scroll-behavior: smooth;
+}
